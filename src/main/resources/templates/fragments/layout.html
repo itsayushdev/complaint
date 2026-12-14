@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<body>
+    <!-- Public navbar (home, login, register) -->
+    <nav class="navbar" th:fragment="navbar">
+        <div class="logo">
+            <h4>📋 Complaint Portal</h4>
+        </div>
+        <div class="nav-links">
+            <a th:href="@{/}">Home</a>
+            <a th:href="@{/login}">Login</a>
+            <a th:href="@{/register}" class="nav-btn">Register</a>
+        </div>
+    </nav>
+
+    <footer class="footer" th:fragment="footer(text)">
+        <p>&copy; [[${#temporals.year(#temporals.createNow())}]] [[${text}]]</p>
+    </footer>
+
+    <!-- Top bar for logged-in pages -->
+    <header class="topbar" th:fragment="topbar">
+        <div class="topbar-left">
+            <button type="button" class="menu-btn" id="menuBtn">☰</button>
+            <h3 class="logo">📋 Complaint Portal</h3>
+        </div>
+        <div class="user-box">
+            <div class="avatar" id="avatar" th:text="${currentUser.name.substring(0, 1).toUpperCase()}">S</div>
+            <span id="userName" th:text="${currentUser.name}">Student</span>
+        </div>
+    </header>
+
+    <aside class="sidebar" id="sidebar" th:fragment="studentSidebar(active)">
+        <a th:href="@{/student/dashboard}" class="menu-item" th:classappend="${active == 'dashboard'} ? 'active'">🏠 Dashboard</a>
+        <a th:href="@{/student/complaints/new}" class="menu-item" th:classappend="${active == 'new'} ? 'active'">✍️ New Complaint</a>
+        <a th:href="@{/student/complaints}" class="menu-item" th:classappend="${active == 'list'} ? 'active'">📄 My Complaints</a>
+        <a th:href="@{/logout}" class="menu-item logout">🚪 Logout</a>
+    </aside>
+
+    <aside class="sidebar" id="sidebar" th:fragment="adminSidebar(active)">
+        <a th:href="@{/admin/dashboard}" class="menu-item" th:classappend="${active == 'dashboard'} ? 'active'">🏠 Dashboard</a>
+        <a th:href="@{/admin/complaints}" class="menu-item" th:classappend="${active == 'manage'} ? 'active'"> Manage Complaint</a>
+        <a th:href="@{/admin/users}" class="menu-item" th:classappend="${active == 'users'} ? 'active'">👥 Manage Users</a>
+        <a th:href="@{/logout}" class="menu-item logout">🚪 Logout</a>
+    </aside>
+
+    <!-- One-time success / error message after a redirect -->
+    <div class="flash" th:fragment="flash"
+         th:if="${flashMessage != null or flashError != null}"
+         th:classappend="${flashError != null} ? 'flash-error' : 'flash-success'"
+         th:text="${flashError != null} ? ${flashError} : ${flashMessage}"></div>
+
+    <!-- Four status cards shared by both dashboards -->
+    <section class="status" th:fragment="statusCards(counts)">
+        <div class="status-card">
+            <div class="icon blue">📋</div>
+            <div class="total">
+                <h1><span th:text="${counts.total}">0</span></h1>
+                <p>Total</p>
+            </div>
+        </div>
+        <div class="status-card">
+            <div class="icon  orange">⏳</div>
+            <div class="pending">
+                <h1><span th:text="${counts.pending}">0</span></h1>
+                <p>Pending</p>
+            </div>
+        </div>
+        <div class="status-card">
+            <div class="icon sky">🔧</div>
+            <div class="progress">
+                <h1><span th:text="${counts.inProgress}">0</span></h1>
+                <p>In Progress</p>
+            </div>
+        </div>
+        <div class="status-card">
+            <div class="icon green">✅</div>
+            <div class="resolved">
+                <h1><span th:text="${counts.resolved}">0</span></h1>
+                <p>Resolved</p>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

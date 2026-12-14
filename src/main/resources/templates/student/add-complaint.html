@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Complaint | Complaint Portal</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/complaint.css}">
+</head>
+
+<body>
+    <header th:replace="~{fragments/layout :: topbar}"></header>
+
+    <div class="layout">
+        <aside th:replace="~{fragments/layout :: studentSidebar('new')}"></aside>
+
+        <main class="main-content">
+            <div class="page-head">
+                <div>
+                    <h1>✍️ New Complaint</h1>
+                    <p>Describe your problem in detail so that it can be resolved quickly.</p>
+                </div>
+            </div>
+
+            <div class="form-layout">
+                <div class="form-card">
+                    <form th:action="@{/student/complaints}" method="post" id="complaintForm">
+
+                        <div class="form-group">
+                            <label class="step-label"><span class="step-no">1</span> Choose Category</label>
+                            <div class="cat-grid" id="catGrid">
+                                <label class="cat-option" th:each="c : ${categories}">
+                                    <input type="radio" name="category" th:value="${c}" th:checked="${c == form.category}">
+                                    <span class="cat-box"><span class="cat-icon" th:text="${c.icon}">🚌</span>[[${c.label}]]</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="step-label" for="title"><span class="step-no">2</span> Complaint Title</label>
+                            <input type="text" name="title" id="title" maxlength="100"
+                                placeholder="Enter your complaint title" th:value="${form.title}">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="step-label" for="description"><span class="step-no">3</span> Describe the Problem</label>
+                            <textarea name="description" id="description" rows="6" maxlength="500"
+                                placeholder="Write in detail about when the problem started, where it is, and how serious it is..."
+                                th:text="${form.description}"></textarea>
+                            <p class="counter"><span id="charCount">0</span> / 500</p>
+                        </div>
+
+                        <p id="error" class="error-msg" th:text="${error}"></p>
+
+                        <div class="btn-row">
+                            <button type="submit" class="submit-btn">Submit Complaint</button>
+                            <a th:href="@{/student/dashboard}" class="cancel-btn">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+
+                <aside class="side-info">
+                    <div class="info-card">
+                        <h3>💡 Tips for faster solution</h3>
+                        <ul>
+                            <li>Choose the correct category</li>
+                            <li>Keep the title short and clear</li>
+                            <li>Be sure to include the location and time</li>
+                            <li>State only the actual problem—do not express anger</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>🔍 After you submit</h3>
+                        <div class="flow">
+                            <span class="pill pill-pending">Pending</span>
+                            <span class="arrow">↓</span>
+                            <span class="pill pill-progress">In Progress</span>
+                            <span class="arrow">↓</span>
+                            <span class="pill pill-resolved">Resolved</span>
+                        </div>
+                        <p class="flow-note">You can see your complaints in "My Complaints"</p>
+                    </div>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <script th:src="@{/js/sidebar.js}"></script>
+    <script th:src="@{/js/validation.js}"></script>
+    <script th:src="@{/js/complaint.js}"></script>
+</body>
+
+</html>

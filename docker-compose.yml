@@ -1,0 +1,32 @@
+# Runs the portal with a real MySQL database:  docker compose up --build
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: complaint_portal
+      MYSQL_USER: portal
+      MYSQL_PASSWORD: change-me
+      MYSQL_ROOT_PASSWORD: change-me-too
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pchange-me-too"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:mysql://db:3306/complaint_portal
+      DB_USERNAME: portal
+      DB_PASSWORD: change-me
+      ADMIN_MASTER_PASSWORD: admin@123
+
+volumes:
+  db-data:

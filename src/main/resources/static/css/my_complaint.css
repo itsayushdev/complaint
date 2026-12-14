@@ -1,0 +1,84 @@
+.status-layout {
+    background-color: white;
+    padding: 1.8rem 1.5rem;
+    border-radius: 1rem;
+}
+
+.formgroup {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+
+}
+
+.formgroup input,
+select {
+    border-radius: 0.6rem;
+    outline: none;
+    font-size: 0.98rem;
+    border: 2px solid #E5EAF0;
+    background-color: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    padding: 0.8rem 1rem;
+    border-radius: 0.6rem;
+}
+
+.formgroup input {
+    flex: 1;
+}
+
+.formgroup input:focus,
+.formgroup select:focus {
+    border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}
+
+.formgroup select {
+    cursor: pointer;
+    width: 11rem;
+}
+
+.result-count {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin: 0.8rem 0 0.8rem;
+
+}
+
+.remark {
+    font-size: 0.89rem;
+    color: #64748b;
+}
+
+.empty-msg {
+    color: #64748b;
+    font-weight: 600;
+    font-size: 1rem;
+    display: none;
+    text-align: center;
+}
+
+@media (max-width: 1024px) {
+
+    .formgroup input,
+    select {
+        font-size: 0.8rem;
+    }
+
+    .pill-progress {
+        padding: 0.1rem 0.5rem;
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 425) {
+    .formgroup {
+        flex-direction: column;
+    }
+
+    .formgroup select {
+        min-width: 100%;
+    }
+
+}
+

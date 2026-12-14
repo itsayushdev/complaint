@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Complaint | Complaint Portal</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+    <link rel="stylesheet" th:href="@{/css/complaint.css}">
+    <link rel="stylesheet" th:href="@{/css/my_complaint.css}">
+    <link rel="stylesheet" th:href="@{/css/manage_complaint.css}">
+</head>
+
+<body>
+    <header th:replace="~{fragments/layout :: topbar}"></header>
+
+    <div class="layout">
+        <aside th:replace="~{fragments/layout :: adminSidebar('manage')}"></aside>
+
+        <main class="main-content">
+            <div class="page-head">
+                <div>
+                    <h1>📄 My Complaints</h1>
+                </div>
+                <a th:href="@{/admin/complaints}">Manage Complaint →</a>
+            </div>
+
+            <div th:replace="~{fragments/layout :: flash}"></div>
+
+            <div class="status-layout">
+                <form class="formgroup" id="formgroup" onsubmit="return false">
+                    <input type="text" placeholder="🔍 Search by title" id="searchInput">
+                    <select id="categoryFilter">
+                        <option value="ALL">All Categories</option>
+                        <option th:each="c : ${categories}" th:value="${c}" th:text="${c.label}">Bus</option>
+                    </select>
+                    <select id="statusFilter">
+                        <option value="ALL">All Status</option>
+                        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}">Pending</option>
+                    </select>
+                </form>
+                <p class="result-count">Showing <span id="countText" th:text="${#lists.size(complaints)}">0</span> Complaints</p>
+                <div class="table">
+                    <table id="complaintTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="c : ${complaints}"
+                                th:data-id="${c.id}"
+                                th:data-category="${c.category}"
+                                th:data-status="${c.status}"
+                                th:data-description="${c.description}"
+                                th:data-remark="${c.adminRemark} ?: ''">
+                                <td th:text="${'#' + #numbers.formatInteger(c.id, 3)}">#106</td>
+                                <td th:text="${c.student.fullName}">Riya Sharma</td>
+                                <td th:text="${c.title}">Fan not working</td>
+                                <td th:text="${c.category.label}">Classroom</td>
+                                <td th:text="${#temporals.format(c.createdAt, 'dd MMM yyyy')}">22 Oct 2026</td>
+                                <td><span class="pill" th:classappend="${c.status.pillClass}" th:text="${c.status.label}">Pending</span></td>
+                                <td>
+                                    <button type="button" class="submitBtn">Update</button>
+                                    <form th:action="@{/admin/complaints/{id}/delete(id=${c.id})}" method="post"
+                                        class="inline-form" onsubmit="return confirm('Delete this complaint permanently?')">
+                                        <button type="submit" class="deleteBtn">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="empty-msg" id="emptyMsg">😕 Koi complaint nahi mili.</p>
+            </div>
+        </main>
+
+        <!-- Update popup -->
+        <div class="modal">
+            <div class="modal-box">
+                <div class="modal-head">
+                    <h3>Update Complaint <span id="modalId"></span></h3>
+                    <button type="button" class="close-btn" id="closeBtn">✕</button>
+                </div>
+                <div class="com-info">
+                    <p><strong>Student:</strong><span id="studentName"></span></p>
+                    <p><strong>Category:</strong> <span id="dCategory"></span></p>
+                    <p><strong>Title:</strong> <span id="dTitle"></span></p>
+                    <p><strong>Description:</strong> <span id="dDesc"></span></p>
+                </div>
+                <form th:action="@{/admin/complaints}" method="post" class="form-group-modal" id="updateForm"
+                    th:data-action-base="@{/admin/complaints/}">
+                    <div class="selectStatus">
+                        <label for="selectStatus">Status</label>
+                        <select name="status" id="selectStatus">
+                            <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}">Pending</option>
+                        </select>
+                    </div>
+                    <div class="note">
+                        <label for="admin_remark">Admin Remark</label>
+                        <textarea name="remark" id="admin_remark" placeholder="  Write note for student......" rows="6"
+                            maxlength="200"></textarea>
+                    </div>
+                    <p id="modalError" class="error-msg"></p>
+
+                    <div class="btn-row">
+                        <button type="submit" class="submit-btn">Save Changes </button>
+                        <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script th:src="@{/js/sidebar.js}"></script>
+    <script th:src="@{/js/validation.js}"></script>
+    <script th:src="@{/js/manage_complaint.js}"></script>
+</body>
+
+</html>

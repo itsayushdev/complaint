@@ -1,0 +1,316 @@
+th {
+    text-align: left;
+    background-color: #f1f5f9;
+    padding: 1rem 1rem;
+    font-size: 0.9rem;
+    color: #475569;
+}
+
+.submitBtn {
+    background-color: #DBEAFE;
+    color: #3371E5;
+    padding: 0.6rem 1.33rem;
+    border-radius: 5rem;
+    font-weight: 700;
+    border: none;
+    outline: none;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.submitBtn:hover {
+    color: white;
+    cursor: pointer;
+    background-color: #3371E5;
+}
+
+.modal{
+    display: none;
+    position: fixed ;
+    inset: 0;
+    z-index: 50;
+    background-color: rgba(15, 23, 42, 0.55);
+     justify-content: center;
+    align-items: center;
+    padding: 1rem;
+}
+.modal.open{
+    display: flex;
+}
+
+.modal-box {
+    background-color: white;
+    position: fixed;
+    top: 7rem;
+    left: 32%;
+    border-radius: 1rem;
+    padding: 1rem 1.5rem;
+    width: 34rem;
+}
+
+.modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.6rem;
+}
+
+.modal-head h3 {
+    color: #3371E5;
+    font-size: 1.23rem;
+}
+
+.modal-head button {
+    background: none;
+    border: none;
+    font-size: 1.23rem;
+    color: #758398;
+}
+
+.modal-head button:hover {
+    cursor: pointer;
+    color: red;
+}
+
+.com-info {
+    background-color: #F1F5F9;
+    padding: 1rem;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+}
+.com-info p{
+    font-size: 0.89rem;
+    margin-bottom: 0.6rem;
+}
+.form-group-modal select
+{
+    width: 100%;
+    margin: 0.5rem 0rem 1rem 0rem ;
+    transition: border-color 0.2s, box-shadow 0.2s;
+
+}
+.form-group-modal select:focus{
+   border-color: #1d4ed8;
+    box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.15);
+}
+label{
+    font-weight: 600;
+}
+.form-group-modal textarea{
+    width: 100%;
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    padding: 0.8rem 1rem;
+    outline: none;
+    border-radius: 0.89rem;
+    border: 2px solid #E5EAF0;
+}
+
+.btn-row
+{
+    display: flex;
+    gap: 1rem;
+}
+/* ===== Modal: sab screen ke liye (card ko beech mein rakhta hai) ===== */
+.modal .modal-box {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    margin: auto !important;
+    width: 100% !important;
+    max-width: 34rem;
+    max-height: 92vh;
+    overflow-y: auto;
+}
+
+.modal .form-group-modal textarea {
+    resize: none;
+    box-sizing: border-box;
+}
+
+/* ===== 1024px ===== */
+@media (max-width: 1024px) {
+    .modal .modal-box {
+        max-width: 32rem;
+        padding: 1rem 1.3rem;
+    }
+
+    .modal .form-group-modal textarea {
+        height: 4.5rem;
+    }
+}
+
+/* ===== 768px ===== */
+@media (max-width: 768px) {
+    .modal {
+        padding: 0.8rem;
+    }
+
+    .modal .modal-box {
+        max-width: 30rem;
+        padding: 0.9rem 1.1rem;
+    }
+
+    .modal .modal-head h3 {
+        font-size: 1.1rem;
+    }
+
+    .modal .com-info {
+        padding: 0.7rem 0.9rem;
+        margin-bottom: 0.7rem;
+    }
+
+    .modal .com-info p {
+        font-size: 0.85rem;
+        margin-bottom: 0.4rem;
+    }
+
+    .modal .form-group-modal select {
+        margin: 0.3rem 0 0.7rem 0;
+        padding: 0.5rem 0.7rem;
+        font-size: 0.95rem;
+    }
+
+    .modal .form-group-modal textarea {
+        height: 4rem;
+        font-size: 0.95rem;
+    }
+
+    .modal .btn-row button {
+        padding: 0.6rem 1.3rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* ===== 425px ===== */
+@media (max-width: 425px) {
+    .modal {
+        padding: 0.5rem;
+    }
+
+    .modal .modal-box {
+        max-width: 100%;
+        padding: 0.7rem 0.8rem;
+        border-radius: 0.8rem;
+    }
+
+    .modal .modal-head {
+        margin-bottom: 0.3rem;
+    }
+
+    .modal .modal-head h3 {
+        font-size: 0.95rem;
+    }
+
+    .modal .modal-head button {
+        font-size: 1rem;
+    }
+
+    .modal .com-info {
+        padding: 0.5rem 0.7rem;
+        margin-bottom: 0.5rem;
+        border-radius: 0.7rem;
+    }
+
+    .modal .com-info p {
+        font-size: 0.75rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .modal .form-group-modal label {
+        font-size: 0.8rem;
+    }
+
+    .modal .form-group-modal select {
+        margin: 0.2rem 0 0.4rem 0;
+        padding: 0.35rem 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .modal .form-group-modal textarea {
+        height: 3rem;
+        margin-top: 0.2rem;
+        padding: 0.4rem 0.6rem;
+        font-size: 0.8rem;
+        border-radius: 0.6rem;
+    }
+
+    .modal .error-msg {
+        font-size: 0.75rem;
+        min-height: 0.9rem;
+        margin: 0.2rem 0;
+    }
+
+    .modal .btn-row {
+        gap: 0.5rem;
+    }
+
+    .modal .btn-row button {
+        flex: 1;
+        padding: 0.45rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* ===== 320px (302px par bhi lagega) ===== */
+@media (max-width: 320px) {
+    .modal {
+        padding: 0.3rem;
+    }
+
+    .modal .modal-box {
+        padding: 0.5rem 0.6rem;
+    }
+
+    .modal .modal-head h3 {
+        font-size: 0.85rem;
+    }
+
+    .modal .com-info {
+        padding: 0.4rem 0.5rem;
+    }
+
+    .modal .com-info p {
+        font-size: 0.68rem;
+        margin-bottom: 0.15rem;
+    }
+
+    .modal .form-group-modal label {
+        font-size: 0.72rem;
+    }
+
+    .modal .form-group-modal select {
+        font-size: 0.72rem;
+        padding: 0.3rem 0.4rem;
+    }
+
+    .modal .form-group-modal textarea {
+        height: 2.5rem;
+        font-size: 0.72rem;
+    }
+
+    .modal .btn-row button {
+        font-size: 0.72rem;
+        padding: 0.4rem;
+    }
+}
+
+/* ===== Kam height wali screens (landscape ya choti laptop) ===== */
+@media (max-height: 700px) {
+    .modal .com-info {
+        padding: 0.6rem 0.9rem;
+        margin-bottom: 0.6rem;
+    }
+
+    .modal .com-info p {
+        margin-bottom: 0.3rem;
+    }
+
+    .modal .form-group-modal select {
+        margin: 0.3rem 0 0.6rem 0;
+    }
+
+    .modal .form-group-modal textarea {
+        height: 3.5rem;
+    }
+}

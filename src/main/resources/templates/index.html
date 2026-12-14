@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Complaint Management System</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+    <nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+    <section class="hero">
+        <span class="tag">College Complaint Management System</span>
+        <h1>Your Voice Matters.<br> Raise a Complaint Easily. </h1>
+        <p>Register your complaint online and track its status at any time.</p>
+        <div>
+            <a th:href="@{/login}" class="btn btn-primary">Login</a>
+            <a th:href="@{/register}" class="btn btn-secondary">Register</a>
+        </div>
+    </section>
+
+    <section class="steps">
+        <h2>How does this Work?</h2>
+        <p class="subtitle">Get your problem solved in just 3 simple steps</p>
+        <div class="card">
+            <div class="stepsguide">
+                <div class="icon">✍️</div>
+                <h3>1.Submit</h3>
+                <p>Log in and submit your complaint, including the category and a description.</p>
+            </div>
+            <div class="stepsguide">
+                <div class="icon">🔍</div>
+                <h3>2.Track</h3>
+                <p>Check the live status of your complaint.</p>
+            </div>
+            <div class="stepsguide">
+                <div class="icon">✅</div>
+                <h3>3.Resolve</h3>
+                <p>The admin takes action and resolves the complaint, providing a remark.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="status">
+        <h2>Complaint Status</h2>
+        <div class="badges">
+            <span class="badges pending">Pending</span>
+            <span class="badges progress">In Progress</span>
+            <span class="badges resolved">Resolved</span>
+            <span class="badges rejected">Rejected</span>
+        </div>
+    </section>
+
+    <footer th:replace="~{fragments/layout :: footer('College Complaint Management System | Minor Project')}"></footer>
+</body>
+
+</html>

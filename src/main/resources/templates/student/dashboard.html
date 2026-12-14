@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Complaint Portal</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+
+<body>
+    <header th:replace="~{fragments/layout :: topbar}"></header>
+
+    <div class="layout">
+        <aside th:replace="~{fragments/layout :: studentSidebar('dashboard')}"></aside>
+
+        <main class="main-content">
+            <div class="page-head">
+                <div>
+                    <h1><span id="greeting">Hello</span> ,<span id="student-name" th:text="${currentUser.name}">Student</span>👋</h1>
+                    <p class="subtitle">A quick overview of your complaints</p>
+                </div>
+                <a th:href="@{/student/complaints/new}"> + New Complaint</a>
+            </div>
+
+            <section th:replace="~{fragments/layout :: statusCards(${counts})}"></section>
+
+            <section class="recent_complaint">
+                <div class="table-head">
+                    <h2><span>Recent Complaints</span></h2>
+                    <a th:href="@{/student/complaints}">View all →</a>
+                </div>
+                <div class="table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="c : ${recent}">
+                                <td th:text="${'#' + #numbers.formatInteger(c.id, 3)}">#105</td>
+                                <td th:text="${c.title}">Fan not working</td>
+                                <td th:text="${c.category.label}">Classroom</td>
+                                <td th:text="${#temporals.format(c.createdAt, 'dd MMM yyyy')}">22 Oct 2026</td>
+                                <td><span class="pill" th:classappend="${c.status.pillClass}" th:text="${c.status.label}">Pending</span></td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(recent)}">
+                                <td colspan="5">No complaints yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script th:src="@{/js/sidebar.js}"></script>
+    <script th:src="@{/js/dashboard.js}"></script>
+</body>
+
+</html>

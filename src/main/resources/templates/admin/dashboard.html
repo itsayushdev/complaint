@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Complaint Portal</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+
+<body>
+    <header th:replace="~{fragments/layout :: topbar}"></header>
+
+    <div class="layout">
+        <aside th:replace="~{fragments/layout :: adminSidebar('dashboard')}"></aside>
+
+        <main class="main-content">
+            <div class="page-head">
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p class="subtitle">An overview of all complaints in one place</p>
+                </div>
+                <a th:href="@{/admin/complaints}">Manage Complaint →</a>
+            </div>
+
+            <section th:replace="~{fragments/layout :: statusCards(${counts})}"></section>
+
+            <section class="chart">
+                <h2>Complaints by Category</h2>
+                <div class="bar-box" th:each="entry : ${categoryCounts}">
+                    <span class="bar-icon" th:text="${entry.key.icon + ' ' + entry.key.label}">🚌 Bus</span>
+                    <div class="bar-track"><div class="bar-fill" th:data-value="${entry.value}"></div></div>
+                    <span class="bar-num" th:text="${entry.value}">0</span>
+                </div>
+            </section>
+
+            <section class="recent_complaint">
+                <div class="table-head">
+                    <h2><span>Recent Complaints</span></h2>
+                    <a th:href="@{/admin/complaints}">View all →</a>
+                </div>
+                <div class="table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Student</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="c : ${recent}">
+                                <td data-label="ID" th:text="${'#' + #numbers.formatInteger(c.id, 3)}">#106</td>
+                                <td data-label="Student" th:text="${c.student.fullName}">Riya Sharma</td>
+                                <td data-label="Title" th:text="${c.title}">Fan not working</td>
+                                <td data-label="Category" th:text="${c.category.label}">Classroom</td>
+                                <td data-label="Date" th:text="${#temporals.format(c.createdAt, 'dd MMM yyyy')}">22 Oct 2026</td>
+                                <td data-label="Status"><span class="pill" th:classappend="${c.status.pillClass}" th:text="${c.status.label}">Pending</span></td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(recent)}">
+                                <td colspan="6">No complaints yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script th:src="@{/js/sidebar.js}"></script>
+    <script th:src="@{/js/admin.js}"></script>
+</body>
+
+</html>

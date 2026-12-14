@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+    <script src="https://kit.fontawesome.com/ca58f5b218.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+    <section class="auth-wrapper">
+        <div class="auth-card">
+            <div class="auth-icon">📝</div>
+            <h2>Create Account</h2>
+            <p class="auth-subtitle">Register to submit or track your complaints</p>
+
+            <form th:action="@{/register}" method="post" id="registerForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" placeholder="Enter your full name" id="fullName" name="fullName"
+                        th:value="${form.fullName}">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" placeholder="Enter your email" id="email" name="email" th:value="${form.email}">
+                </div>
+                <div class="form-group">
+                    <label for="role">Register as</label>
+                    <select id="role" name="role">
+                        <option th:each="r : ${roles}" th:value="${r}" th:text="${r.label}"
+                            th:selected="${r == form.role}">Student</option>
+                    </select>
+                </div>
+                <div class="form-group" id="masterGroup" th:hidden="${form.role?.name() != 'ADMIN'}">
+                    <label for="masterPassword">Admin Master Password</label>
+                    <input type="password" placeholder="Enter the admin master password" id="masterPassword"
+                        name="masterPassword">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" placeholder="Create your password" id="password" name="password">
+                        <button type="button" class="toggle-btn" data-target="password">
+                            <i class="fa-regular fa-eye-slash"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" placeholder="Re-enter your password" id="confirmPassword"
+                            name="confirmPassword">
+                        <button type="button" class="toggle-btn" data-target="confirmPassword">
+                            <i class="fa-regular fa-eye-slash"></i>
+                        </button>
+                    </div>
+                </div>
+                <p class="error-msg" id="error" th:text="${error}"></p>
+                <button type="submit" class="auth-btn">Register</button>
+
+                <p class="auth-link">Already have an account?
+                    <a th:href="@{/login}">Login here</a>
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <footer th:replace="~{fragments/layout :: footer('| College Complaint Management System')}"></footer>
+
+    <script th:src="@{/js/validation.js}"></script>
+    <script th:src="@{/js/password-toggle.js}"></script>
+    <script th:src="@{/js/register.js}"></script>
+</body>
+
+</html>

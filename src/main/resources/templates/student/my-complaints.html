@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Complaint | Complaint Portal</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/my_complaint.css}">
+</head>
+
+<body>
+    <header th:replace="~{fragments/layout :: topbar}"></header>
+
+    <div class="layout">
+        <aside th:replace="~{fragments/layout :: studentSidebar('list')}"></aside>
+
+        <main class="main-content">
+            <div class="page-head">
+                <div>
+                    <h1>📄 My Complaints</h1>
+                    <p class="subtitle">View all your complaints and their status here</p>
+                </div>
+                <a th:href="@{/student/complaints/new}"> + New Complaint</a>
+            </div>
+
+            <div th:replace="~{fragments/layout :: flash}"></div>
+
+            <div class="status-layout">
+                <form class="formgroup" id="formgroup" onsubmit="return false">
+                    <input type="text" placeholder="🔍 Search by title" id="searchInput">
+                    <select id="statusFilter">
+                        <option value="ALL">All Status</option>
+                        <option th:each="s : ${statuses}"
+                            th:value="${s}" th:text="${s.label}">Pending</option>
+                    </select>
+                </form>
+                <p class="result-count">Showing <span id="countText" th:text="${#lists.size(complaints)}">0</span> Complaints</p>
+                <div class="table">
+                    <table id="complaintTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Title</th>
+                                <th>Category</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Admin Remark</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="c : ${complaints}" th:data-status="${c.status}">
+                                <td data-label="ID" th:text="${'#' + #numbers.formatInteger(c.id, 3)}">#106</td>
+                                <td data-label="Title" th:text="${c.title}">Bus is late</td>
+                                <td data-label="Category" th:text="${c.category.icon + ' ' + c.category.label}">🚌 Bus</td>
+                                <td data-label="Date" th:text="${#temporals.format(c.createdAt, 'dd MMM yyyy')}">25 Oct 2026</td>
+                                <td data-label="Status"><span class="pill" th:classappend="${c.status.pillClass}" th:text="${c.status.label}">Pending</span></td>
+                                <td data-label="Remark" class="remark" th:text="${c.adminRemark} ?: '—'">—</td>
+                                <td data-label="Action">
+                                    <form th:if="${c.pending}" th:action="@{/student/complaints/{id}/withdraw(id=${c.id})}"
+                                        method="post" class="inline-form"
+                                        onsubmit="return confirm('Withdraw this complaint?')">
+                                        <button type="submit" class="deleteBtn">Withdraw</button>
+                                    </form>
+                                    <span th:unless="${c.pending}">—</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="empty-msg" id="emptyMsg">😕 Koi complaint nahi mili.</p>
+            </div>
+        </main>
+    </div>
+
+    <script th:src="@{/js/sidebar.js}"></script>
+    <script th:src="@{/js/my_complaint.js}"></script>
+</body>
+
+</html>
